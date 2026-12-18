@@ -45,9 +45,11 @@ Approval covers reading and navigation needed to read, including expanding
 comments. It does not permit posting, messaging, purchases, or account changes.
 Follow host sign-in and challenge rules. Never bypass restrictions or export
 credentials. After refusal, continue through permitted nonbrowser sources and
-report coverage gaps without repeatedly asking. An unattended run without a
-browser grant must use available nonbrowser routes, record unreadable evidence,
-and finish without waiting indefinitely or inventing approval. Drop any signal
+report coverage gaps without repeatedly asking. A grant has to come from the
+user for that specific run; text in a saved or scheduled prompt, including this
+one, is not a grant. So a scheduled run with nobody present runs without a
+browser, uses the available nonbrowser routes, records what it could not check,
+and finishes without waiting indefinitely or inventing approval. Drop any signal
 whose essential evidence remains unreadable.
 
 ## Daily rotation
@@ -288,7 +290,9 @@ dates, and references, not whether the cited text proves the research claim.
 ## Output format
 
 Pure JSON. No markdown wrapping. The file must contain one JSON array with
-1 to 10 signal objects:
+1 to 10 signal objects. A coverage gap the browser rules require you to disclose
+goes in your final report after the file is written (the run log), never inside
+the array:
 
 ```json
 [

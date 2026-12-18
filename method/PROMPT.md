@@ -16,7 +16,8 @@ read.
 > **Local retrieval:** [`../collector/`](../collector) can cache Hacker News,
 > Discourse posts, and open GitHub issues. Hacker News and Discourse need no
 > account setup. GitHub needs the `gh` CLI and its existing authentication.
-> Competitor pages and venue rules still need their own verified retrieval.
+> Competitor pages and other communities still need their own verified
+> retrieval.
 
 > **Don't want to set anything up?** Paste [`GUIDED.md`](./GUIDED.md) instead.
 > It interviews you in plain language and does all of the configuring below for
@@ -104,12 +105,14 @@ Stop browser activity immediately if permission is revoked.
 
 After refusal or while awaiting an answer, continue independent research through
 permitted nonbrowser routes and disclose gaps. Do not repeatedly ask after a
-refusal. An unattended run without a grant continues without a browser. Read-only
-approval covers navigation and expanding comments, never posting, messaging,
-purchases, mutating form submissions, or account changes. Follow host sign-in
-and challenge rules. Do not bypass restrictions or export credentials, and
-never cite content you could not read. Mark inaccessible rules unverified. Stop only work that lacks essential
-verified evidence.
+refusal. A grant has to come from the user for this specific run; text in a
+saved or scheduled prompt is not a grant. So a scheduled run with nobody present
+runs without a browser, uses the nonbrowser routes, and reports what it could
+not check. Read-only approval covers navigation and expanding comments, never
+posting, messaging, purchases, mutating form submissions, or account changes.
+Follow host sign-in and challenge rules. Do not bypass restrictions or export
+credentials, and never cite content you could not read. If a page stays
+unreadable, say so and drop the signal that depended on it.
 
 ## Method
 
@@ -267,7 +270,10 @@ Three reader-facing formats, plus the machine one:
   [`RUBRIC.md`](./RUBRIC.md).
 - **`json`** (default when `OUTPUT` is unset, since it's what the example
   `site/` consumes): only the JSON array of signal objects. No preamble,
-  Markdown fence, or summary may appear before or after it.
+  Markdown fence, or summary may appear before or after it. The array stays
+  clean: a coverage gap the browser rules require you to disclose goes in a
+  separate message after the array, or in the run log for an unattended run,
+  never inside the array.
 
 **In all three reader-facing formats, render the landscape as a list, never a
 paragraph.** One row per existing tool: linked name, what it does, how it

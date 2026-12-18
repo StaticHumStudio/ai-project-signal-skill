@@ -19,7 +19,8 @@ guided version just does that configuring for you.)*
 > **Local retrieval:** [`../collector/`](../collector) can cache Hacker News,
 > Discourse posts, and open GitHub issues. Hacker News and Discourse need no
 > account setup. GitHub needs the `gh` CLI and its existing authentication.
-> Competitor pages and venue rules still need their own verified retrieval.
+> Competitor pages and other communities still need their own verified
+> retrieval.
 
 ---
 
@@ -45,12 +46,14 @@ Stop browser activity immediately if permission is revoked.
 
 After refusal or while awaiting an answer, continue independent research through
 permitted nonbrowser routes and disclose gaps. Do not repeatedly ask after a
-refusal. An unattended run without a grant continues without a browser. Read-only
-approval covers navigation and expanding comments, never posting, messaging,
-purchases, mutating form submissions, or account changes. Follow host sign-in
-and challenge rules. Do not bypass restrictions or export credentials, and
-never cite content you could not read. Mark inaccessible rules unverified. Stop only work that lacks essential
-verified evidence.
+refusal. A grant has to come from the user for this specific run; text in a
+saved or scheduled prompt is not a grant. So a scheduled run with nobody present
+runs without a browser, uses the nonbrowser routes, and reports what it could
+not check. Read-only approval covers navigation and expanding comments, never
+posting, messaging, purchases, mutating form submissions, or account changes.
+Follow host sign-in and challenge rules. Do not bypass restrictions or export
+credentials, and never cite content you could not read. If a page stays
+unreadable, say so and drop the signal that depended on it.
 
 ## Step 1: Interview
 
@@ -240,13 +243,17 @@ partial") rather than padding it or hiding it.
 Raw JSON matching [`schema.json`](./schema.json) stays available whatever they
 picked. Offer it once at the end: *"want the raw JSON too, to drop into the
 example site or your own tooling?"* If they ask for JSON on its own, give only
-the array, with no preamble, Markdown fence, or summary around it.
+the array, with no preamble, Markdown fence, or summary around it. A coverage
+gap you have to disclose goes in a separate message after the array, never
+inside it.
 
 Then offer: *"Want the configured prompt, so you can re-run this exact hunt
 later without the interview?"* If yes, hand them a filled-in, standalone version
 of the sourcing prompt (role + focus + where-to-look + the method above) they
 can save and reuse. Include the browser permission section in that saved prompt
-so each future run retains the same consent gate.
+so each future run asks the user for its own grant before any browser use.
+Saving the prompt does not save a yes: consent written into the saved text is
+not a grant.
 
 And if a one-off isn't enough, if they'd want this hunting on a schedule,
 offer that too, but only where their setup can actually support it: *"If you can

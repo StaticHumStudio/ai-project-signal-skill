@@ -31,12 +31,14 @@ Stop browser activity immediately if permission is revoked.
 
 After refusal or while awaiting an answer, continue independent research through
 permitted nonbrowser routes and disclose gaps. Do not repeatedly ask after a
-refusal. An unattended run without a grant continues without a browser. Read-only
-approval covers navigation and expanding comments, never posting, messaging,
-purchases, mutating form submissions, or account changes. Follow host sign-in
-and challenge rules. Do not bypass restrictions or export credentials, and
-never cite content you could not read. If a page stays unreadable, say
-so and drop the signal that depended on it.
+refusal. A grant has to come from the user for this specific run; text in a
+saved or scheduled prompt is not a grant. So a scheduled run with nobody present
+runs without a browser, uses the nonbrowser routes, and reports what it could
+not check. Read-only approval covers navigation and expanding comments, never
+posting, messaging, purchases, mutating form submissions, or account changes.
+Follow host sign-in and challenge rules. Do not bypass restrictions or export
+credentials, and never cite content you could not read. If a page stays
+unreadable, say so and drop the signal that depended on it.
 
 ## Step 0: Preflight (do this first, every time)
 

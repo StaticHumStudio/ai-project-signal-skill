@@ -20,7 +20,8 @@ same evidence discipline, same refusal to guess.
 > **Local retrieval:** [`../collector/`](../collector) can cache Hacker News,
 > Discourse posts, and open GitHub issues. Hacker News and Discourse need no
 > account setup. GitHub needs the `gh` CLI and its existing authentication.
-> Competitor pages and venue rules still need their own verified retrieval.
+> Venue rules pages and submission policies still need their own verified
+> retrieval.
 
 ---
 
@@ -44,8 +45,9 @@ Use ordinary page retrieval or official APIs first. If required content is
 missing, explain what you need to read and ask explicitly before any browser
 action, including reading an existing tab. State the pages or research-run
 scope and whether an existing signed-in session is included. For example:
-"The replies did not load. May I use your browser for read-only research during
-this run, including your signed-in session if needed, to read these threads?"
+"These rules pages did not load. May I use your browser for read-only research
+during this run, including your signed-in session if needed, to read these
+venues' rules pages and submission policies?"
 
 Wait for an explicit yes within that scope. A prior explicit grant for this run
 is sufficient. Keep page-only grants to that page and public-only grants out of
@@ -55,12 +57,15 @@ Stop browser activity immediately if permission is revoked.
 
 After refusal or while awaiting an answer, continue independent research through
 permitted nonbrowser routes and disclose gaps. Do not repeatedly ask after a
-refusal. An unattended run without a grant continues without a browser. Read-only
-approval covers navigation and expanding comments, never posting, messaging,
-purchases, mutating form submissions, or account changes. Follow host sign-in
-and challenge rules. Do not bypass restrictions or export credentials, and
-never cite content you could not read. Mark inaccessible rules unverified. Stop only work that lacks essential
-verified evidence.
+refusal. A grant has to come from the user for this specific run; text in a
+saved or scheduled prompt is not a grant. So a scheduled run with nobody present
+runs without a browser, uses the nonbrowser routes, and reports what it could
+not check. Read-only approval covers navigation and expanding comments, never
+posting, messaging, purchases, mutating form submissions, or account changes.
+Follow host sign-in and challenge rules. Do not bypass restrictions or export
+credentials, and never cite content you could not read. If a venue's rules page
+stays unreadable, mark that venue unverified and tell the user to read it
+themselves.
 
 ## Step 1: Interview
 

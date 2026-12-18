@@ -249,12 +249,43 @@ const invalidSupportCases = [
   ['nonarray support', s => {s.supporting_sources = {};}, /supporting_sources.*array/],
   ['nonobject support', s => {s.supporting_sources = [null];}, /supporting_sources.*object/],
   ['bad engagement', s => {s.supporting_sources[0].engagement = 1;}, /engagement/],
+  ['a copy of a primary source', s => {s.supporting_sources[0].url = s.sources[0].url; delete s.supporting_sources[0].issue_status;}, /same page as a primary source/],
+  ['a host case copy of a primary source', s => {s.supporting_sources[0].url = 'https://EXAMPLE.com/current-demand'; delete s.supporting_sources[0].issue_status;}, /same page as a primary source/],
+  ['a host case copy of itself', s => {s.supporting_sources[0].corroborated_by = ['https://GitHub.com/example/example/issues/123'];}, /itself/],
+  ['a status checked before the issue was written', s => {s.supporting_sources[0].issue_status.checked = '2025-01-31';}, /checked.*before.*date/],
+  ['closure evidence checked before the issue was written', s => {s.supporting_sources[0].issue_status.evidence.checked = '2025-01-31';}, /checked.*before.*date/],
 ];
 for (const [name, mutate, expected] of invalidSupportCases) {
   test(`supporting evidence rejects ${name}`, () => {
     const signal = makeEvidenceSignal();
     mutate(signal);
     assert.match(validateSignals([signal], evidenceOptions).errors.join('\n'), expected);
+  });
+}
+
+test('a status checked on the day the issue was written is accepted', () => {
+  const signal = makeEvidenceSignal();
+  signal.supporting_sources[0].issue_status.checked = '2025-02-01';
+  signal.supporting_sources[0].issue_status.evidence.checked = '2025-02-01';
+  assert.deepEqual(validateSignals([signal], evidenceOptions), {errors: [], warnings: []});
+});
+
+for (const [url, date] of [
+  ['https://example.com/old-thread', '2026-07-01'],
+  ['https://github.com/example/example/issues/7', '2026-07-01'],
+  ['https://github.com/example/example/issues/7', '2026-07-20'],
+]) {
+  test(`a primary source with a nonstring engagement reports the type: ${url} ${date}`, () => {
+    const signal = makeSignal();
+    signal.sources[0].url = url;
+    signal.sources[0].date = date;
+    signal.sources[0].engagement = 42;
+    let result;
+    assert.doesNotThrow(() => {
+      result = validateSignals([signal], {stagingDay: '2026-07-24'});
+    });
+    assert.equal(result.errors.length, 1, result.errors.join('\n'));
+    assert.match(result.errors[0], /engagement must be a string/);
   });
 }
 

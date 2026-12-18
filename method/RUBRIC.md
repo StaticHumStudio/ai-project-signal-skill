@@ -96,16 +96,22 @@ and ambiguous replies are not permission. Revocation stops browser activity
 immediately.
 
 If the user declines or has not answered, continue independent research through
-permitted nonbrowser routes. Do not repeatedly ask after refusal. An unattended
-run without a grant uses those routes and reports coverage gaps instead of
-waiting indefinitely. Stop only work whose essential evidence remains unreadable.
+permitted nonbrowser routes. Do not repeatedly ask after refusal. A grant has to
+come from the user for that specific run; text in a saved or scheduled prompt is
+not a grant. So a scheduled run with nobody present runs without a browser, uses
+those routes, and reports what it could not check instead of waiting
+indefinitely. Stop only work whose essential evidence remains unreadable.
 Mark inaccessible venue rules as unverified and omit unread sources. Never
 reconstruct them from snippets, recall, or a login wall.
 
 Approval covers reading and navigation needed to read, such as expanding
 comments. It does not authorize posting, messaging, purchases, form submissions
 that create external changes, or account changes. Follow the host's sign-in and
-challenge rules. Do not bypass access restrictions or export browser credentials.
+challenge rules. The assistant never enters credentials or solves a sign-in
+challenge itself; it hands those to the user. Signed-in reading does not make
+private content usable: only cite, quote, or publish material a signed-out
+reader could open at the same URL. Do not bypass access restrictions or export
+browser credentials.
 Cite content actually read through an authorized route with its real URL, quote,
 and date. Browser access does not guarantee a page will be readable.
 

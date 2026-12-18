@@ -146,18 +146,40 @@ function requireEvidenceUrl(value, where, errors) {
   }
 }
 
+// Two references name the same page when they match after the scheme and host
+// are lowercased, since neither is case sensitive. The rest of the URL is
+// compared exactly. A value that is not a URL string is returned unchanged.
+function urlKey(value) {
+  if (typeof value !== 'string') return value;
+  return value.replace(
+    /^([a-z][a-z\d+.-]*:\/\/)([^/?#@]*@)?([^/?#]*)/i,
+    (match, scheme, userinfo = '', host) => `${scheme.toLowerCase()}${userinfo}${host.toLowerCase()}`,
+  );
+}
+
+function sameUrl(a, b) {
+  return typeof a === 'string' && typeof b === 'string' && urlKey(a) === urlKey(b);
+}
+
+// A status cannot be checked before the issue it describes was written.
+function rejectCheckBeforeWritten(checked, written, where, errors) {
+  if (checked && written && checked < written) {
+    errors.push(`${where}: checked cannot be before the supporting source date`);
+  }
+}
+
 function validateCitation(citation, where, today, errors) {
   if (!isRecord(citation)) {
     errors.push(`${where}: citation must be an object`);
-    return;
+    return null;
   }
   rejectUnknownKeys(citation, CITATION_KEYS, where, errors);
   requireEvidenceUrl(citation.url, where, errors);
   requireString(citation, 'quote', where, errors);
-  requireEvidenceDate(citation, 'checked', where, today, errors);
+  return requireEvidenceDate(citation, 'checked', where, today, errors);
 }
 
-function validateIssueStatus(status, where, today, errors) {
+function validateIssueStatus(status, where, today, written, errors) {
   if (!isRecord(status)) {
     errors.push(`${where}: issue_status must be an object`);
     return;
@@ -166,7 +188,8 @@ function validateIssueStatus(status, where, today, errors) {
   if (!ISSUE_STATES.has(status.state)) {
     errors.push(`${where}: state must be open, closed, or unknown`);
   }
-  requireEvidenceDate(status, 'checked', where, today, errors);
+  const checked = requireEvidenceDate(status, 'checked', where, today, errors);
+  rejectCheckBeforeWritten(checked, written, where, errors);
   if (status.state === 'closed') {
     if (!CLOSURE_REASONS.has(status.closure_reason)) {
       errors.push(`${where}: closure_reason must be completed, not_planned, automatic_stale, or unknown`);
@@ -179,7 +202,8 @@ function validateIssueStatus(status, where, today, errors) {
     errors.push(`${where}: closure_reason and evidence are only allowed for a closed issue`);
   }
   if (status.evidence !== undefined) {
-    validateCitation(status.evidence, `${where} evidence`, today, errors);
+    const evidenceChecked = validateCitation(status.evidence, `${where} evidence`, today, errors);
+    rejectCheckBeforeWritten(evidenceChecked, written, `${where} evidence`, errors);
   }
 }
 
@@ -221,10 +245,15 @@ function validateSupportingSources(signal, where, today, errors) {
       (host === 'github.com' && /^\/[^/]+\/[^/]+\/issues\/\d+(?:\/|$)/.test(url.pathname))
       || (host === 'api.github.com' && /^\/repos\/[^/]+\/[^/]+\/issues\/(?:comments\/)?\d+(?:\/|$)/.test(url.pathname))
     );
-    if (isGithubIssue || source.issue_status !== undefined) {
-      validateIssueStatus(source.issue_status, `${sourceWhere} issue_status`, today, errors);
+    // Supporting context is historical and stays separate from the primary
+    // source count, so the same page cannot appear in both lists.
+    if (url && primarySources.some(primary => isRecord(primary) && sameUrl(primary.url, source.url))) {
+      errors.push(`${sourceWhere}: url is the same page as a primary source`);
     }
-    requireEvidenceDate(source, 'date', sourceWhere, today, errors);
+    const written = requireEvidenceDate(source, 'date', sourceWhere, today, errors);
+    if (isGithubIssue || source.issue_status !== undefined) {
+      validateIssueStatus(source.issue_status, `${sourceWhere} issue_status`, today, written, errors);
+    }
     if (source.engagement !== undefined && typeof source.engagement !== 'string') {
       errors.push(`${sourceWhere}: engagement must be a string`);
     }
@@ -232,21 +261,21 @@ function validateSupportingSources(signal, where, today, errors) {
       errors.push(`${sourceWhere}: corroborated_by must be a nonempty array of primary source URLs`);
       continue;
     }
-    if (new Set(source.corroborated_by).size !== source.corroborated_by.length) {
+    if (new Set(source.corroborated_by.map(urlKey)).size !== source.corroborated_by.length) {
       errors.push(`${sourceWhere}: corroborated_by URLs must be unique`);
     }
     for (const url of source.corroborated_by) {
       const referenceWhere = `${sourceWhere} corroborated_by ${JSON.stringify(url)}`;
       if (!requireEvidenceUrl(url, referenceWhere, errors)) continue;
-      if (url === source.url) {
+      if (sameUrl(url, source.url)) {
         errors.push(`${referenceWhere}: supporting evidence cannot corroborate itself`);
         continue;
       }
-      if (signal.supporting_sources.some(supporting => isRecord(supporting) && supporting.url === url)) {
+      if (signal.supporting_sources.some(supporting => isRecord(supporting) && sameUrl(supporting.url, url))) {
         errors.push(`${referenceWhere}: cannot corroborate with another supporting source`);
         continue;
       }
-      const matches = primarySources.filter(primary => isRecord(primary) && primary.url === url);
+      const matches = primarySources.filter(primary => isRecord(primary) && sameUrl(primary.url, url));
       if (matches.length !== 1) {
         errors.push(`${referenceWhere}: must reference exactly one primary source`);
         continue;
@@ -327,6 +356,9 @@ export function validateSignals(data, {stagingDay, vendorDomains = VENDOR_DOMAIN
         if (source.engagement !== undefined && typeof source.engagement !== 'string') {
           errors.push(`${sourceWhere}: engagement must be a string`);
         }
+        // The type error is reported above; read a wrong type as empty so the
+        // checks below keep going instead of throwing.
+        const engagementText = typeof source.engagement === 'string' ? source.engagement : '';
 
         const sourceDate = hasDate ? parseStrictDate(source.date) : null;
         if (hasDate && !sourceDate) {
@@ -337,7 +369,7 @@ export function validateSignals(data, {stagingDay, vendorDomains = VENDOR_DOMAIN
           validSourceCount += 1;
           const ageMs = today - sourceDate;
           if (ageMs > FOURTEEN_DAYS) {
-            const engagement = (source.engagement ?? '').toLowerCase();
+            const engagement = engagementText.toLowerCase();
             const restatesAge = /posted \d+ days? before signal/.test(engagement)
               || /\d+ days? before signal date/.test(engagement)
               || /^(\d+) (comment|reply|replies);\s*posted \d+ days?/.test(engagement);
@@ -369,7 +401,7 @@ export function validateSignals(data, {stagingDay, vendorDomains = VENDOR_DOMAIN
             }
 
             if (host === 'github.com' && /\/issues\/\d+/.test(source.url)) {
-              const engagement = source.engagement ?? '';
+              const engagement = engagementText;
               const closedPhrases = [
                 /\bstatus[: ]+done\b/,
                 /\bstatus[: ]+resolved\b/,
