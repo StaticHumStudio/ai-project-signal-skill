@@ -263,6 +263,14 @@ for (const [name, mutate, expected] of invalidSupportCases) {
   });
 }
 
+test('supporting evidence treats a path case difference as a different page', () => {
+  const signal = makeEvidenceSignal();
+  signal.supporting_sources[0].url = 'https://example.com/Current-Demand';
+  delete signal.supporting_sources[0].issue_status;
+  assert.doesNotMatch(validateSignals([signal], evidenceOptions).errors.join('\n'),
+    /url is the same page as a primary source/);
+});
+
 test('a status checked on the day the issue was written is accepted', () => {
   const signal = makeEvidenceSignal();
   signal.supporting_sources[0].issue_status.checked = '2025-02-01';

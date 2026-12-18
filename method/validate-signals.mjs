@@ -152,7 +152,7 @@ function requireEvidenceUrl(value, where, errors) {
 function urlKey(value) {
   if (typeof value !== 'string') return value;
   return value.replace(
-    /^([a-z][a-z\d+.-]*:\/\/)([^/?#@]*@)?([^/?#]*)/i,
+    /^([a-z][a-z\d+.-]*:\/\/)([^/?#@\\]*@)?([^/?#\\]*)/i,
     (match, scheme, userinfo = '', host) => `${scheme.toLowerCase()}${userinfo}${host.toLowerCase()}`,
   );
 }

@@ -111,8 +111,11 @@ runs without a browser, uses the nonbrowser routes, and reports what it could
 not check. Read-only approval covers navigation and expanding comments, never
 posting, messaging, purchases, mutating form submissions, or account changes.
 Follow host sign-in and challenge rules. Do not bypass restrictions or export
-credentials, and never cite content you could not read. If a page stays
-unreadable, say so and drop the signal that depended on it.
+credentials, and never cite content you could not read. Signed-in reading does
+not make private content usable: cite or quote only what a signed-out reader
+could open at the same URL. Never enter credentials or solve a sign-in challenge
+yourself; hand those to the user. If a page stays unreadable, say so and drop
+the signal that depended on it.
 
 ## Method
 
@@ -270,10 +273,11 @@ Three reader-facing formats, plus the machine one:
   [`RUBRIC.md`](./RUBRIC.md).
 - **`json`** (default when `OUTPUT` is unset, since it's what the example
   `site/` consumes): only the JSON array of signal objects. No preamble,
-  Markdown fence, or summary may appear before or after it. The array stays
-  clean: a coverage gap the browser rules require you to disclose goes in a
-  separate message after the array, or in the run log for an unattended run,
-  never inside the array.
+  Markdown fence, or summary may appear before or after it, with one exception.
+  A coverage gap the browser rules require you to disclose goes after the
+  array's closing bracket, as plain text on its own lines starting with
+  `Coverage gaps:`. It never goes inside the array. An unattended run writes it
+  to the run log instead.
 
 **In all three reader-facing formats, render the landscape as a list, never a
 paragraph.** One row per existing tool: linked name, what it does, how it

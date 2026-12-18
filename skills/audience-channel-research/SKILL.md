@@ -42,9 +42,12 @@ runs without a browser, uses the nonbrowser routes, and reports what it could
 not check. Read-only approval covers navigation and expanding comments, never
 posting, messaging, purchases, mutating form submissions, or account changes.
 Follow host sign-in and challenge rules. Do not bypass restrictions or export
-credentials, and never cite content you could not read. If a venue's rules page
-stays unreadable, mark that venue unverified and tell the user to read it
-themselves.
+credentials, and never cite content you could not read. Signed-in reading does
+not make private content usable: cite or quote only what a signed-out reader
+could open at the same URL. Never enter credentials or solve a sign-in challenge
+yourself; hand those to the user. A rules page you can read only while signed in
+counts as unreadable here. If a venue's rules page stays unreadable, mark that
+venue unverified and tell the user to read it themselves.
 
 ## Step 0: Preflight (do this first, every time)
 

@@ -52,8 +52,11 @@ runs without a browser, uses the nonbrowser routes, and reports what it could
 not check. Read-only approval covers navigation and expanding comments, never
 posting, messaging, purchases, mutating form submissions, or account changes.
 Follow host sign-in and challenge rules. Do not bypass restrictions or export
-credentials, and never cite content you could not read. If a page stays
-unreadable, say so and drop the signal that depended on it.
+credentials, and never cite content you could not read. Signed-in reading does
+not make private content usable: cite or quote only what a signed-out reader
+could open at the same URL. Never enter credentials or solve a sign-in challenge
+yourself; hand those to the user. If a page stays unreadable, say so and drop
+the signal that depended on it.
 
 ## Step 1: Interview
 
@@ -244,8 +247,8 @@ Raw JSON matching [`schema.json`](./schema.json) stays available whatever they
 picked. Offer it once at the end: *"want the raw JSON too, to drop into the
 example site or your own tooling?"* If they ask for JSON on its own, give only
 the array, with no preamble, Markdown fence, or summary around it. A coverage
-gap you have to disclose goes in a separate message after the array, never
-inside it.
+gap you have to disclose goes after the array's closing bracket, as plain text
+starting with `Coverage gaps:`, never inside it.
 
 Then offer: *"Want the configured prompt, so you can re-run this exact hunt
 later without the interview?"* If yes, hand them a filled-in, standalone version
