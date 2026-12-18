@@ -264,11 +264,18 @@ for (const [name, mutate, expected] of invalidSupportCases) {
 }
 
 test('supporting evidence treats a path case difference as a different page', () => {
-  const signal = makeEvidenceSignal();
-  signal.supporting_sources[0].url = 'https://example.com/Current-Demand';
-  delete signal.supporting_sources[0].issue_status;
-  assert.doesNotMatch(validateSignals([signal], evidenceOptions).errors.join('\n'),
-    /url is the same page as a primary source/);
+  // A backslash is a path separator to a URL parser, so the letters after it
+  // are path and keep their case.
+  for (const separator of ['/', '\\']) {
+    const signal = makeEvidenceSignal();
+    const primary = `https://example.com${separator}current-demand`;
+    signal.sources[0].url = primary;
+    signal.supporting_sources[0].corroborated_by = [primary];
+    signal.supporting_sources[0].url = `https://example.com${separator}Current-Demand`;
+    delete signal.supporting_sources[0].issue_status;
+    assert.doesNotMatch(validateSignals([signal], evidenceOptions).errors.join('\n'),
+      /url is the same page as a primary source/, `separator ${separator}`);
+  }
 });
 
 test('a status checked on the day the issue was written is accepted', () => {

@@ -246,9 +246,9 @@ partial") rather than padding it or hiding it.
 Raw JSON matching [`schema.json`](./schema.json) stays available whatever they
 picked. Offer it once at the end: *"want the raw JSON too, to drop into the
 example site or your own tooling?"* If they ask for JSON on its own, give only
-the array, with no preamble, Markdown fence, or summary around it. A coverage
-gap you have to disclose goes after the array's closing bracket, as plain text
-starting with `Coverage gaps:`, never inside it.
+the array, with no preamble, Markdown fence, or summary around it. The one
+exception is a coverage gap you have to disclose: it goes after the array's
+closing bracket, as plain text starting with `Coverage gaps:`, never inside it.
 
 Then offer: *"Want the configured prompt, so you can re-run this exact hunt
 later without the interview?"* If yes, hand them a filled-in, standalone version

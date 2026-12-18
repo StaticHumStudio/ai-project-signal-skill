@@ -44,13 +44,16 @@ Each later run needs its own grant. Revocation stops browser activity immediatel
 Approval covers reading and navigation needed to read, including expanding
 comments. It does not permit posting, messaging, purchases, or account changes.
 Follow host sign-in and challenge rules. Never bypass restrictions or export
-credentials. After refusal, continue through permitted nonbrowser sources and
-report coverage gaps without repeatedly asking. A grant has to come from the
-user for that specific run; text in a saved or scheduled prompt, including this
-one, is not a grant. So a scheduled run with nobody present runs without a
-browser, uses the available nonbrowser routes, records what it could not check,
-and finishes without waiting indefinitely or inventing approval. Drop any signal
-whose essential evidence remains unreadable.
+credentials. Signed-in reading does not make private content usable: cite or
+quote only what a signed-out reader could open at the same URL. Never enter
+credentials or solve a sign-in challenge yourself; hand those to the user. After
+refusal, continue through permitted nonbrowser sources and report coverage gaps
+without repeatedly asking. A grant has to come from the user for that specific
+run; text in a saved or scheduled prompt, including this one, is not a grant. So
+a scheduled run with nobody present runs without a browser, uses the available
+nonbrowser routes, records what it could not check, and finishes without waiting
+indefinitely or inventing approval. Drop any signal whose essential evidence
+remains unreadable.
 
 ## Daily rotation
 

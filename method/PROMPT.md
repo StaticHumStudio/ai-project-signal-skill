@@ -53,9 +53,9 @@ OUTPUT:
 ```
 
 - **OUTPUT** is how you want the results delivered: `json` (only the JSON array,
-  with no prose or Markdown wrapping, the default, and what the example site
-  consumes), `rundown` (a readable writeup in the reply), `markdown` (a
-  saveable `.md` report), or
+  with no prose or Markdown wrapping apart from a required coverage gap note
+  after it, the default, and what the example site consumes), `rundown` (a
+  readable writeup in the reply), `markdown` (a saveable `.md` report), or
   `html` (a single self-contained page you can open in a browser). Blank =
   `json`. See the **Output** section for what each produces.
 - **FOCUS** is a category or theme to bias toward, e.g. `developer tools`,
